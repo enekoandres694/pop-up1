@@ -1,0 +1,52 @@
+from IPython.display import HTML
+
+html_content = '''
+<style>
+  body { font-family: sans-serif; }
+  button { padding: 10px 20px; margin: 5px; cursor: pointer; }
+  #message { margin-top: 15px; font-size: 0.9em; color: #555; }
+</style>
+
+<div>
+  <h3>Simulación de Pop-ups</h3>
+  <p>Haz clic en 'Iniciar Simulación' para empezar a abrir ventanas emergentes. Tu navegador puede bloquear algunas de ellas.</p>
+  <p>Para detener la simulación, haz clic en 'Detener Simulación' o simplemente cierra la pestaña del navegador donde se está ejecutando Colab.</p>
+  <button id="startMalware">Iniciar Simulación de Pop-ups</button>
+  <button id="stopMalware">Detener Simulación de Pop-ups</button>
+  <div id="message"></div>
+</div>
+
+<script>
+  let intervalId;
+  const messageDiv = document.getElementById('message');
+
+  document.getElementById('startMalware').onclick = function() {
+    if (intervalId) clearInterval(intervalId); // Clear any existing interval
+    messageDiv.innerText = 'Iniciando simulación...';
+    intervalId = setInterval(function() {
+      // Attempt to open a new small window
+      const popupWindow = window.open("", "_blank", "width=300,height=200,resizable=yes,scrollbars=yes,status=yes");
+      if (popupWindow) {
+        // Write some content to the new window
+        popupWindow.document.write("<html><head><title>Popup Simulado</title></head><body><h1>¡Has sido 'infectado'! (simulado)</h1><p>Esta es una ventana emergente simulada.</p><p>Cierra esta ventana para continuar.</p></body></html>");
+        popupWindow.document.close();
+      } else {
+        messageDiv.innerText = "¡Advertencia! Tu navegador está bloqueando los pop-ups. Por favor, permite las ventanas emergentes para este sitio para ver la simulación.";
+        console.log("Popup blocked by browser.");
+      }
+    }, 500); // Open a new popup every 5ms (adjust for more/less aggressive)
+  };
+
+  document.getElementById('stopMalware').onclick = function() {
+    if (intervalId) {
+      clearInterval(intervalId);
+      messageDiv.innerText = 'Simulación de pop-ups detenida.';
+      console.log("Popup simulation stopped.");
+    } else {
+      messageDiv.innerText = 'La simulación no estaba activa.';
+    }
+  };
+</script>
+'''
+
+HTML(html_content)
